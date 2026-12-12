@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emberwick — The Lantern Maze</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="shell">
+  <section id="stage">
+    <canvas id="board" width="880" height="640" aria-label="Emberwick maze board"></canvas>
+    <div id="overlay"></div>
+  </section>
+  <aside id="panel">
+    <header>
+      <div class="eyebrow">A LANTERN-KEEPER'S RUN</div>
+      <h1>EMBERWICK</h1>
+      <div class="sub">Find the brass key. Reach the golden gate.<br>Do not let the lantern die.</div>
+    </header>
+    <div id="objective">Objective: find the brass key</div>
+    <div class="stats">
+      <div><span>TIME</span><strong id="time">0:00.0</strong></div>
+      <div><span>MOVES</span><strong id="moves">0</strong></div>
+      <div><span>SCORE</span><strong id="score">0</strong></div>
+      <div><span>LEVEL</span><strong id="level">1 / 5</strong></div>
+    </div>
+    <div class="meter-row"><span>Lantern oil</span><b id="oilText">100</b></div>
+    <div class="meter"><i id="oilBar"></i></div>
+    <div class="chips">
+      <span id="keyChip">🗝 key 0/1</span><span id="shardChip">✦ shards 0</span><span id="flareChip">☀ flares 3</span>
+    </div>
+    <div class="map-head"><span>MAP — fills as you explore</span><b id="mapPct">0%</b></div>
+    <canvas id="minimap" width="330" height="238" aria-label="Explored map"></canvas>
+    <div class="legend"><span class="dot you"></span>you <span class="dot gate"></span>golden gate <span class="dot key"></span>key <span class="dot moth"></span>gloom moth</div>
+    <div id="log" aria-live="polite"></div>
+    <div class="buttons">
+      <button id="startBtn">▶ Start run</button>
+      <button id="flareBtn">☀ Flare (F)</button>
+      <button id="hintBtn">🧵 Thread (H)</button>
+      <button id="pauseBtn">❚❚ Pause</button>
+    </div>
+    <footer>WASD / arrows move · click a lit tile to walk there<br>F flare · H thread hint · C chalk mark · P pause · R restart · M sound</footer>
+  </aside>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
